@@ -1,4 +1,5 @@
-# LifeOS AI — Digital CEO Cockpit
+# Smart Life Management (LifeOS AI) — Digital CEO Cockpit
+> **GitHub Repo:** `TARUNMAITY/Smart_Life_Management`
 
 An AI-powered Personal Operating System — one command center for planning, finance, learning, projects and personal execution. **Free forever in v1.**
 

@@ -77,7 +77,7 @@ git init
 git add .
 git commit -m "chore: initial commit — LifeOS AI v1 MVP"
 git branch -M main
-git remote add origin git@github.com:TARUNMAITY/lifeos-ai.git
+git remote add origin git@github.com:TARUNMAITY/Smart_Life_Management.git
 git push -u origin main
 ```
 
