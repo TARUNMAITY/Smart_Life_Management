@@ -459,7 +459,10 @@ async def delete_budget(item_id: str, user=Depends(get_current_user)):
 
 @api.get("/finance/summary")
 async def finance_summary(user=Depends(get_current_user)):
-    txns = await db.txns.find({"user_id": user["id"]}).to_list(2000)
+    txns = await db.txns.find(
+        {"user_id": user["id"]},
+        {"kind": 1, "amount": 1, "date": 1, "category": 1},
+    ).to_list(2000)
     now = datetime.now(timezone.utc)
     month = now.strftime("%Y-%m")
     income = sum(t["amount"] for t in txns
@@ -604,11 +607,21 @@ async def ai_briefing(user=Depends(get_current_user)):
 @api.get("/dashboard/summary")
 async def dashboard_summary(user=Depends(get_current_user)):
     uid = user["id"]
-    tasks = await db.tasks.find({"user_id": uid}).to_list(500)
-    goals = await db.goals.find({"user_id": uid}).to_list(200)
-    habits = await db.habits.find({"user_id": uid}).to_list(200)
-    projects = await db.projects.find({"user_id": uid}).to_list(200)
-    learning = await db.learning.find({"user_id": uid}).to_list(200)
+    tasks = await db.tasks.find(
+        {"user_id": uid}, {"status": 1, "due_date": 1}
+    ).to_list(500)
+    goals = await db.goals.find(
+        {"user_id": uid}, {"progress": 1}
+    ).to_list(200)
+    habits = await db.habits.find(
+        {"user_id": uid}, {"checkins": 1}
+    ).to_list(200)
+    projects = await db.projects.find(
+        {"user_id": uid}, {"status": 1}
+    ).to_list(200)
+    learning = await db.learning.find(
+        {"user_id": uid}, {"status": 1}
+    ).to_list(200)
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     open_tasks = [t for t in tasks if t.get("status") != "done"]
@@ -660,18 +673,24 @@ async def dashboard_summary(user=Depends(get_current_user)):
 async def timeline(user=Depends(get_current_user), days: int = 30):
     since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
     items = []
-    tasks = await db.tasks.find({"user_id": user["id"],
-                                 "created_at": {"$gte": since}}).to_list(200)
+    tasks = await db.tasks.find(
+        {"user_id": user["id"], "created_at": {"$gte": since}},
+        {"title": 1, "created_at": 1, "priority": 1, "status": 1},
+    ).to_list(200)
     for t in tasks:
         items.append({"type": "task", "title": t["title"], "ts": t.get("created_at"),
                       "meta": {"priority": t.get("priority"), "status": t.get("status")}})
-    goals = await db.goals.find({"user_id": user["id"],
-                                 "created_at": {"$gte": since}}).to_list(100)
+    goals = await db.goals.find(
+        {"user_id": user["id"], "created_at": {"$gte": since}},
+        {"title": 1, "created_at": 1, "progress": 1},
+    ).to_list(100)
     for g in goals:
         items.append({"type": "goal", "title": g["title"], "ts": g.get("created_at"),
                       "meta": {"progress": g.get("progress")}})
-    txns = await db.txns.find({"user_id": user["id"],
-                               "created_at": {"$gte": since}}).to_list(500)
+    txns = await db.txns.find(
+        {"user_id": user["id"], "created_at": {"$gte": since}},
+        {"kind": 1, "category": 1, "created_at": 1, "amount": 1},
+    ).to_list(500)
     for t in txns:
         items.append({"type": "finance", "title": f"{t['kind']} — {t['category']}",
                       "ts": t.get("created_at"),
@@ -694,7 +713,10 @@ async def report(period: str, user=Depends(get_current_user)):
         {"user_id": uid, "status": "done", "created_at": {"$gte": since}})
     tasks_total = await db.tasks.count_documents(
         {"user_id": uid, "created_at": {"$gte": since}})
-    txns = await db.txns.find({"user_id": uid, "created_at": {"$gte": since}}).to_list(2000)
+    txns = await db.txns.find(
+        {"user_id": uid, "created_at": {"$gte": since}},
+        {"kind": 1, "amount": 1},
+    ).to_list(2000)
     inc = sum(t["amount"] for t in txns if t.get("kind") == "income")
     exp = sum(t["amount"] for t in txns if t.get("kind") == "expense")
     inv = sum(t["amount"] for t in txns if t.get("kind") == "investment")
