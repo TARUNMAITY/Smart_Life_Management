@@ -1,0 +1,138 @@
+{
+  "project_name": "LifeOS AI - Digital CEO Cockpit",
+  "domain": "Enterprise SaaS, Personal Operating System, Dashboard",
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype": "Archetype 4: Swiss & High-Contrast",
+    "reasoning": "A 'Digital CEO for My Life' requires an authoritative, clear, and highly functional command-center feel. Dark mode provides an executive, premium aesthetic while preventing eye strain during dense data analysis. The Swiss Brutalist edge ensures objective clarity over decoration.",
+    "emotional_tone": "Authoritative, Elite, Objective, Precise, Cinematic"
+  },
+  "design_decisions": {
+    "fonts": {
+      "headings": {
+        "family": "Cabinet Grotesk",
+        "tailwind_class": "font-sans",
+        "weights": ["font-light", "font-medium", "font-bold", "font-black"],
+        "reasoning": "Modern, structural, and commanding. Avoids generic SaaS look while maintaining high legibility."
+      },
+      "body": {
+        "family": "Manrope",
+        "tailwind_class": "font-sans",
+        "weights": ["font-normal", "font-medium"],
+        "reasoning": "Clean, technical, and readable in data-heavy contexts."
+      },
+      "monospace": {
+        "family": "JetBrains Mono",
+        "tailwind_class": "font-mono",
+        "weights": ["font-normal", "font-medium"],
+        "reasoning": "Essential for financial data, audit logs, and system health metrics to ensure numbers align perfectly."
+      }
+    },
+    "colors": {
+      "palette_guide": "Tinted Dark Grey / Black base with sharp, functional accents.",
+      "background": {
+        "main": "#05070A",
+        "tailwind": "bg-[#05070A]"
+      },
+      "surface": {
+        "level_1": "#0A0D14",
+        "level_2": "#111520",
+        "level_3": "#1A202C"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#94A3B8",
+        "muted": "#475569"
+      },
+      "accents": {
+        "primary_action": "#0055FF",
+        "success_growth": "#10B981",
+        "warning_alert": "#F59E0B",
+        "critical_danger": "#EF4444"
+      },
+      "borders": {
+        "default": "rgba(255, 255, 255, 0.08)",
+        "focus": "rgba(0, 85, 255, 0.5)"
+      }
+    },
+    "typography_rules": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-medium leading-none",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-medium leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small_labels": "text-xs tracking-[0.2em] uppercase font-bold text-slate-400",
+      "data_numbers": "font-mono tracking-tight"
+    },
+    "spacing_and_layout": {
+      "strategy": "Generous Spacing Philosophy with Strict Grid Hierarchy",
+      "dashboard_grid": {
+        "mode": "MODE B: THE 'CONTROL ROOM' GRID",
+        "base_grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 lg:grid-cols-12",
+        "gap": "gap-4 md:gap-6",
+        "span_logic": "Summary metrics col-span-3, Primary Data/Charts col-span-6 or col-span-8, Feeds/Sidebars col-span-3 or col-span-4. Use h-full on children for uniform heights."
+      },
+      "padding": "Containers with borders must use p-6 or p-8. Avoid cramped data."
+    },
+    "surface_strategies": {
+      "dashboard_cards": {
+        "style": "The 'Technical' Look (Grid Borders)",
+        "implementation": "Flat surface (bg-[#0A0D14]), 1px sharp solid border (border-white/10), no soft drop shadows. Hover states should slightly lighten the border (border-white/20) and apply a subtle transform (-translate-y-[2px])."
+      },
+      "headers_and_nav": {
+        "style": "Glassmorphism (Crystal Variant)",
+        "implementation": "backdrop-blur-xl bg-[#05070A]/70 backdrop-saturate-150 border-b border-white/10. Used for sticky top nav and floating AI assistant headers."
+      },
+      "alerts_and_badges": {
+        "style": "Retro-Futurism / Terminal accents",
+        "implementation": "For system health and audit logs, use dark backgrounds with highly saturated text and 1px colored borders (e.g., bg-red-500/10 text-red-500 border border-red-500/20)."
+      }
+    },
+    "motion_and_interactions": {
+      "hover_states": "All buttons and interactive cards must explicitly declare hover states (e.g., hover:bg-white/5 hover:text-white). Focus states must use a high-contrast ring (focus:ring-2 focus:ring-blue-500).",
+      "transitions": "Use specific properties: transition-colors duration-200 ease-out, transition-transform duration-200 ease-out.",
+      "data_loading": "Use ASCII art or highly minimal skeleton loaders for AI processing states, avoiding generic spinners."
+    }
+  },
+  "component_rules": {
+    "forms_and_inputs": "Shadcn UI heavily customized. Background bg-[#0A0D14], border border-white/10, text-white. Focus ring primary_action color.",
+    "tables": "Shadcn Table. Use font-mono for numeric data columns. Right-align financial figures. Use technical grid borders (border-collapse, border-b border-white/10). Default to 10-15 rows.",
+    "charts": "Recharts via Shadcn. MUST use dark mode specific hex codes for chart lines. Primary metric uses primary_action color, comparisons use muted greys.",
+    "sidebar": "Left sidebar navigation, fixed. Top right for secondary actions/profile. Main content area scrolls independently.",
+    "cards": "Limit use of standalone cards. Prefer dense, cardless tabular views for data logs. Where cards are used, ensure 0px or 4px max border-radius (sharp, executive feel)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets 4.5:1 APCA standards. Do not use dark grey text on black backgrounds. Minimum text color is #94A3B8 on #05070A.",
+    "testing_attributes": "All interactive elements MUST include `data-testid` (e.g., data-testid='sidebar-nav-finance', data-testid='ai-briefing-generate').",
+    "motion": "Respect prefers-reduced-motion."
+  },
+  "media_and_icons": {
+    "icon_library": "@phosphor-icons/react",
+    "icon_rationale": "Phosphor Icons provide a clean, duotone or sharp technical look ideal for dense dashboards and developer tools.",
+    "images": [
+      {
+        "category": "user_avatar_placeholder",
+        "url": "https://images.pexels.com/photos/325685/pexels-photo-325685.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional businessman standing confidently in a modern office corridor. Use as the default avatar for the Digital CEO profile.",
+        "usage": "Top right profile dropdown, AI Assistant chat user bubble."
+      },
+      {
+        "category": "background_texture",
+        "url": "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjB0ZXh0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODMyMDE0NDl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark textured plaster wall.",
+        "usage": "Use as a very low opacity (e.g., opacity-20) background blend layer or overlay on the login/auth screen or the Super Admin console empty states to kill 'digital flatness'."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Load this JSON configuration as your supreme design law.",
+    "Do not use the 'Inter' font for headings. Setup 'Cabinet Grotesk' via custom CSS font-face or Google Fonts equivalent if necessary, and use 'Manrope' for body.",
+    "Install Phosphor Icons: yarn add @phosphor-icons/react.",
+    "Use pure HTML/Tailwind for the layout skeleton (sidebar, header, main content) to ensure strict grid adherence, and wrap Shadcn components inside.",
+    "Build the dashboard using MODE B 'Control Room' grid strategy. All widgets must stretch to fill their grid cells perfectly without jagged bottoms.",
+    "Apply 'data-testid' to every link, button, chart wrapper, and form input.",
+    "Do NOT use standard Shadcn card shadow. Override with border-white/10 and flat dark background.",
+    "For the AI Assistant floating chat, use Glassmorphism (backdrop-blur-xl bg-[#05070A]/70 border-white/10) to make it look premium.",
+    "Ensure the Super Admin console and System Health monitoring use the Warning/Critical colors aggressively for alerts, paired with Monospace typography."
+  ]
+}
